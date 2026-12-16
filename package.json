@@ -1,0 +1,14 @@
+{
+  "name": "dentalcare-mvp",
+  "version": "1.0.0",
+  "description": "DentalCare - minimal MVP of a dental clinic management system (SEN4100 term project)",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-include=src/core.js --test-coverage-lines=70 test/*.test.js",
+    "start": "npx --yes http-server -c-1 -p 8080 ."
+  },
+  "engines": { "node": ">=22" },
+  "license": "MIT"
+}
