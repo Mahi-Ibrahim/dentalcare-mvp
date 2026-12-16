@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DentalCare – Clinic Management (MVP)</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦷</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo">🦷</span> DentalCare <span class="tag">MVP v1.0.0</span></div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-view="today">Today</button>
+      <button class="tab" data-view="patients">Patients</button>
+      <button class="tab" data-view="appointments">Appointments</button>
+      <button class="tab" data-view="treatments">Treatments</button>
+    </nav>
+  </header>
+
+  <main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- US-04 -->
+    <section id="view-today" class="view active">
+      <div class="row-between">
+        <h1>Today's schedule <small id="today-date"></small></h1>
+        <div class="actions">
+          <button id="seed" class="ghost">Load demo data</button>
+          <button id="reset" class="ghost danger">Clear all data</button>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><span id="stat-today">0</span>appointments today</div>
+        <div class="stat"><span id="stat-patients">0</span>registered patients</div>
+        <div class="stat"><span id="stat-treatments">0</span>treatments recorded</div>
+      </div>
+      <table class="list"><thead><tr><th>Time</th><th>Patient</th><th>Dentist</th><th>Reason</th></tr></thead>
+        <tbody id="today-list"></tbody></table>
+    </section>
+
+    <!-- US-01 -->
+    <section id="view-patients" class="view">
+      <h1>Patients</h1>
+      <form id="patient-form" class="card grid">
+        <label>Full name*<input name="name" required></label>
+        <label>Phone*<input name="phone" placeholder="0532 123 45 67" required></label>
+        <label>Birth date<input name="birthDate" type="date"></label>
+        <label class="wide">Notes (allergies, medical alerts)<input name="notes"></label>
+        <button type="submit">Register patient</button>
+      </form>
+      <input id="patient-search" class="search" placeholder="Search by name or phone…">
+      <table class="list"><thead><tr><th>Name</th><th>Phone</th><th>Birth date</th><th>Notes</th></tr></thead>
+        <tbody id="patient-list"></tbody></table>
+    </section>
+
+    <!-- US-02 -->
+    <section id="view-appointments" class="view">
+      <h1>Appointments</h1>
+      <form id="appointment-form" class="card grid">
+        <label>Patient*<select name="patientId" class="patient-select" required></select></label>
+        <label>Dentist*<select name="dentist" required>
+          <option>Dr. Kaya</option><option>Dr. Arslan</option><option>Dr. Öztürk</option></select></label>
+        <label>Date*<input name="date" type="date" required></label>
+        <label>Start*<input name="start" type="time" min="09:00" max="18:00" step="900" required></label>
+        <label>Duration<select name="duration"><option>15</option><option selected>30</option><option>45</option><option>60</option><option>90</option><option>120</option></select></label>
+        <label>Reason<input name="reason"></label>
+        <button type="submit">Book appointment</button>
+      </form>
+      <div class="row-between"><h2>Schedule for <input id="appt-day" type="date"></h2></div>
+      <table class="list"><thead><tr><th>Time</th><th>Patient</th><th>Dentist</th><th>Reason</th><th>Status</th><th></th></tr></thead>
+        <tbody id="appointment-list"></tbody></table>
+    </section>
+
+    <!-- US-03 -->
+    <section id="view-treatments" class="view">
+      <h1>Treatment history</h1>
+      <form id="treatment-form" class="card grid">
+        <label>Patient*<select name="patientId" class="patient-select" required></select></label>
+        <label>Date*<input name="date" type="date" required></label>
+        <label>Procedure*<input name="procedure" placeholder="e.g. Composite filling" required></label>
+        <label>Tooth (FDI)<input name="tooth" placeholder="e.g. 36"></label>
+        <label>Cost (₺)<input name="cost" type="number" min="0" step="0.01"></label>
+        <button type="submit">Record treatment</button>
+      </form>
+      <h2 id="history-title">Select a patient to see their history</h2>
+      <table class="list"><thead><tr><th>Date</th><th>Procedure</th><th>Tooth</th><th class="num">Cost (₺)</th></tr></thead>
+        <tbody id="treatment-list"></tbody>
+        <tfoot><tr><td colspan="3">Total</td><td id="treatment-total" class="num">0.00</td></tr></tfoot></table>
+    </section>
+  </main>
+  <footer>SEN4100 Software Project Management · Team DentalCare · Demo data only – do not enter real patient data (see issue #8)</footer>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
